@@ -52,3 +52,11 @@ article blockquote{margin:14px 0;padding-left:14px}
 .toc h3{margin:0 0 8px}
 .toc ul{margin:0}
 @media(max-width:800px){article{font-size:15px}.read{margin-top:16px}article h2{font-size:18px;margin-top:17px}}
+
+/* Long-form notes and comparison tables */
+.read article{min-width:0;overflow-wrap:anywhere}
+.read article table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.5em 0;font-size:.92em;line-height:1.65}
+.read article :is(th,td){padding:.65em .85em;text-align:left;vertical-align:top;border-bottom:1px solid #94785440;min-width:7em}
+.read article th{background:#94785412}
+.read article a:not(.back){text-decoration:underline;text-underline-offset:.22em}
+.read article pre{white-space:pre-wrap}
