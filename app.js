@@ -6,9 +6,9 @@ input.oninput=()=>{let n=0;for(const a of all('dialog a')){a.hidden=!(a.textCont
 if(q('#focusbtn'))q('#focusbtn').onclick=e=>e.target.textContent=document.body.classList.toggle('focus')?'退出专注':'专注阅读'
 if(q('#rows')){
 const btns=all('.filters button:not(#sort)'),rows=all('.row')
-function filter(b){btns.forEach(x=>x.classList.toggle('on',x===b));const t=q('select')?.value;for(const r of rows)r.hidden=(b!==btns[0]&&b.textContent!==r.dataset.kind)||(!!t&&r.dataset.topic!==t);q('#empty').hidden=rows.some(r=>!r.hidden)}
+function filter(b){btns.forEach(x=>x.classList.toggle('on',x===b));const t=q('select')?.value;for(const r of rows)r.hidden=(b!==btns[0]&&b.textContent!==r.dataset.kind)||(!!t&&r.dataset.filter!==t);q('#empty').hidden=rows.some(r=>!r.hidden)}
 btns.forEach(b=>b.onclick=()=>filter(b));filter(btns[0])
-if(q('select'))q('select').onchange=()=>filter(q('.on'))
+if(q('select'))q('select').onchange=()=>filter(q('.filters .on'))
 if(q('#sort'))q('#sort').onclick=e=>{rows.reverse().forEach(r=>q('#rows').append(r));e.target.textContent=e.target.textContent.endsWith('↓')?'按日期 ↑':'按日期 ↓'}
 }
 q('[aria-current]')?.scrollIntoView?.({inline:'nearest',block:'nearest'})
